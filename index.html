@@ -214,7 +214,28 @@ footer {
 <section id="home">
 <h2>Welcome, Island Explorer!</h2>
 
-<div style="background:#eaf7f5;padding:18px;border-radius:15px;margin:15px 0">
+
+<div class="player-dashboard">
+  <div class="player-avatar">🧑🏽‍🌴</div>
+
+  <div class="player-details">
+    <h3>ISLAND EXPLORER</h3>
+    <input
+      type="text"
+      id="playerName"
+      maxlength="20"
+      placeholder="Enter your nickname"
+      style="width:100%;padding:13px;border:2px solid #bde8df;border-radius:12px;font-size:16px"
+    >
+    <p id="welcomeMessage">Your adventure starts here!</p>
+  </div>
+
+  <div class="player-best">
+    <span>🏆</span>
+    <strong id="bestScore">Personal Best: 0</strong>
+  </div>
+</div>
+
   <h3>👤 Create Your Player Profile</h3>
   <input
     type="text"

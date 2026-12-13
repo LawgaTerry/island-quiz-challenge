@@ -346,6 +346,37 @@ style="background:linear-gradient(135deg,#ffbd35,#ff7627);color:white">
   <button onclick="home()">🏝️ BACK HOME</button>
 </section>
 
+<section id="dailyGame" class="hidden">
+  <div style="font-size:55px">🌟🏝️</div>
+  <h2>DAILY ISLAND CHALLENGE</h2>
+  <p class="subtitle" id="dailyDate"></p>
+
+  <div class="info">
+    <span id="dailyNumber">Question 1/5</span>
+    <span id="dailyScore">⭐ 0 points</span>
+  </div>
+
+  <div class="progress">
+    <div id="dailyBar" style="height:13px;width:0;background:#ffb629;border-radius:20px"></div>
+  </div>
+
+  <h2 id="dailyQuestion"></h2>
+  <div id="dailyAnswers"></div>
+
+  <p id="dailyFeedback"></p>
+  <p id="dailyTimer">⏱️ 20 seconds</p>
+
+  <button onclick="home()">🏝️ EXIT CHALLENGE</button>
+</section>
+
+<section id="dailyResult" class="hidden">
+  <div style="font-size:65px">🏆</div>
+  <h2>DAILY CHALLENGE COMPLETE!</h2>
+  <h1 id="dailyFinalScore"></h1>
+  <p id="dailyMessage"></p>
+  <button onclick="home()">BACK TO HOME</button>
+</section>
+
 <footer>Island Quiz Challenge • Solomon Islands Edition</footer>
 </div>
 

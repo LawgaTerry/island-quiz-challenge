@@ -202,6 +202,54 @@ footer {
   #game, #result { padding: 13px; }
 }
 
+.player-dashboard {
+  background: linear-gradient(135deg, #d9fff3, #b5e8ff);
+  border: 2px solid #ffffff;
+  border-radius: 22px;
+  padding: 18px;
+  display: grid;
+  grid-template-columns: 75px 1fr;
+  gap: 12px;
+  align-items: center;
+  box-shadow: 0 7px 18px #006b6530;
+  text-align: left;
+  margin: 20px 0;
+}
+
+.player-avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffe28b, #ffb42b);
+  display: grid;
+  place-items: center;
+  font-size: 39px;
+  box-shadow: 0 5px 0 #dda329;
+}
+
+.player-details h3 {
+  margin: 0 0 8px;
+}
+
+.player-details p {
+  color: #087c78;
+  font-weight: bold;
+  margin-bottom: 0;
+}
+
+.player-best {
+  grid-column: 1 / -1;
+  background: #ffffffcc;
+  border-radius: 13px;
+  padding: 12px;
+  color: #8a5c00;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
 </style>
 </head>
 <body>

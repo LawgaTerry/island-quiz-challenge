@@ -526,6 +526,33 @@ function finish(){
    localStorage.setItem(bestKey, points);
  }
 
+  // Update the local leaderboard
+  let champions = JSON.parse(
+    localStorage.getItem("islandQuizLeaderboard") || "[]"
+  );
+
+  let existing = champions.find(
+    p => p.name.toLowerCase() === playerName.toLowerCase()
+  );
+
+  if (existing) {
+    if (points > existing.score) {
+      existing.score = points;
+    }
+  } else {
+    champions.push({
+      name: playerName,
+      score: points
+    });
+  }
+
+  champions.sort((a, b) => b.score - a.score);
+
+  localStorage.setItem(
+    "islandQuizLeaderboard",
+    JSON.stringify(champions.slice(0, 20))
+  );
+
  updatePlayerProfile();
  clearInterval(clock);
  document.getElementById("game").classList.add("hidden");

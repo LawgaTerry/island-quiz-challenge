@@ -649,6 +649,214 @@ function showLeaderboard() {
   }).join("");
 }
 
+// ==================================
+// DAILY ISLAND CHALLENGE
+// ==================================
+
+let dailyList = [];
+let dailyIndex = 0;
+let dailyPoints = 0;
+let dailyTime = 20;
+let dailyClock = null;
+let dailyLocked = false;
+
+function getSolomonDate() {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Pacific/Guadalcanal",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(new Date());
+
+  const values = {};
+  parts.forEach(p => values[p.type] = p.value);
+
+  return values.year + "-" + values.month + "-" + values.day;
+}
+
+function getDailyKey() {
+  return "islandDaily_" + getSolomonDate();
+}
+
+function getDailyQuestions() {
+  const today = getSolomonDate();
+
+  // Produce the same five questions for everyone
+  // on the same Solomon Islands calendar day.
+  let pool = [...data];
+
+  pool.sort((a, b) => {
+    const hash = text => {
+      let value = 0;
+      for (let i = 0; i < text.length; i++) {
+        value = (value * 31 + text.charCodeAt(i)) >>> 0;
+      }
+      return value;
+    };
+
+    return hash(today + a.q) - hash(today + b.q);
+  });
+
+  return pool.slice(0, 5);
+}
+
+function startDailyChallenge() {
+  const completed = localStorage.getItem(getDailyKey());
+
+  if (completed) {
+    alert("You have already completed today's challenge! Come back tomorrow. 🌴");
+    return;
+  }
+
+  dailyList = getDailyQuestions();
+  dailyIndex = 0;
+  dailyPoints = 0;
+
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("game").classList.add("hidden");
+  document.getElementById("result").classList.add("hidden");
+  document.getElementById("leaderboard").classList.add("hidden");
+  document.getElementById("dailyResult").classList.add("hidden");
+
+  document.getElementById("dailyGame").classList.remove("hidden");
+
+  document.getElementById("dailyDate").textContent =
+    "Solomon Islands Date: " + getDailyDateDisplay();
+
+  showDailyQuestion();
+}
+
+function getDailyDateDisplay() {
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Pacific/Guadalcanal",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  }).format(new Date());
+}
+
+function showDailyQuestion() {
+  dailyLocked = false;
+  dailyTime = 20;
+
+  const q = dailyList[dailyIndex];
+
+  document.getElementById("dailyNumber").textContent =
+    "Question " + (dailyIndex + 1) + "/5";
+
+  document.getElementById("dailyScore").textContent =
+    "⭐ " + dailyPoints + " points";
+
+  document.getElementById("dailyBar").style.width =
+    (dailyIndex / 5 * 100) + "%";
+
+  document.getElementById("dailyQuestion").textContent = q.q;
+  document.getElementById("dailyFeedback").textContent = "";
+
+  const box = document.getElementById("dailyAnswers");
+  box.innerHTML = "";
+
+  q.a.forEach((answer, i) => {
+    const button = document.createElement("button");
+    button.className = "answer";
+    button.textContent = answer;
+    button.onclick = () => answerDailyQuestion(i);
+    box.appendChild(button);
+  });
+
+  updateDailyTimer();
+
+  clearInterval(dailyClock);
+
+  dailyClock = setInterval(() => {
+    dailyTime--;
+    updateDailyTimer();
+
+    if (dailyTime <= 0) {
+      clearInterval(dailyClock);
+      dailyLocked = true;
+
+      document.getElementById("dailyFeedback").textContent =
+        "⏰ Time is up!";
+
+      setTimeout(nextDailyQuestion, 1200);
+    }
+  }, 1000);
+}
+
+function updateDailyTimer() {
+  document.getElementById("dailyTimer").textContent =
+    "⏱️ " + dailyTime + " seconds";
+}
+
+function answerDailyQuestion(choice) {
+  if (dailyLocked) return;
+
+  dailyLocked = true;
+  clearInterval(dailyClock);
+
+  const q = dailyList[dailyIndex];
+
+  if (choice === q.x) {
+    dailyPoints += 10;
+
+    document.getElementById("dailyFeedback").textContent =
+      "✅ Correct! +10 points";
+  } else {
+    document.getElementById("dailyFeedback").textContent =
+      "❌ Correct answer: " + q.a[q.x];
+  }
+
+  document.getElementById("dailyScore").textContent =
+    "⭐ " + dailyPoints + " points";
+
+  setTimeout(nextDailyQuestion, 1300);
+}
+
+function nextDailyQuestion() {
+  clearInterval(dailyClock);
+
+  dailyIndex++;
+
+  if (dailyIndex < dailyList.length) {
+    showDailyQuestion();
+  } else {
+    finishDailyChallenge();
+  }
+}
+
+function finishDailyChallenge() {
+  clearInterval(dailyClock);
+
+  const bonus = 20;
+  const finalPoints = dailyPoints + bonus;
+
+  const record = {
+    date: getSolomonDate(),
+    score: dailyPoints,
+    bonus: bonus,
+    total: finalPoints
+  };
+
+  localStorage.setItem(
+    getDailyKey(),
+    JSON.stringify(record)
+  );
+
+  document.getElementById("dailyGame").classList.add("hidden");
+  document.getElementById("dailyResult").classList.remove("hidden");
+
+  document.getElementById("dailyBar").style.width = "100%";
+
+  document.getElementById("dailyFinalScore").textContent =
+    finalPoints + " points";
+
+  document.getElementById("dailyMessage").textContent =
+    "You earned " + dailyPoints +
+    " quiz points and a 20-point completion bonus. " +
+    "Come back tomorrow for another challenge! 🌴";
+}
+
 </script>
 </body>
 </html>

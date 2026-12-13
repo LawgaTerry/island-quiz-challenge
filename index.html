@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Island Quiz Challenge</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #063f58, #087f75);
+  color: white;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.container {
+  max-width: 650px;
+  margin: 25px auto;
+  background: #ffffff;
+  color: #163344;
+  padding: 25px;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 10px 35px #002b3b66;
+}
+
+h1 { color: #087f75; margin-bottom: 5px; }
+.subtitle { color: #607783; }
+
+.flag {
+  font-size: 48px;
+  margin: 10px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 12px;
+  background: #087f75;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover { background: #05665f; }
+
+.answer {
+  background: #eaf4f5;
+  color: #163344;
+  border: 2px solid #d5e7e9;
+}
+
+.answer:hover { background: #ccebe6; }
+
+#feedback {
+  font-weight: bold;
+  margin: 15px;
+  min-height: 24px;
+}
+
+#game, #result { display: none; }
+
+.info {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+.progress {
+  background: #dce9eb;
+  height: 10px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#progressBar {
+  background: #f3b629;
+  height: 100%;
+  width: 0%;
+}
+
+.small {
+  color: #607783;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <div class="flag">🇸🇧</div>
+
+  <h1>ISLAND QUIZ CHALLENGE</h1>
+  <p class="subtitle">Solomon Islands Edition</p>
+
+  <div id="home">
+    <h2>Welcome, Island Explorer!</h2>
+    <p>Test your knowledge of Solomon Islands.</p>
+    <p>Explore. Answer. Compete. Become a Champion!</p>
+    <button onclick="startGame()">START QUIZ</button>
+    <p class="small">Local knowledge • Culture • History • Geography</p>
+  </div>
+
+  <div id="game">
+    <div class="info">
+      <span id="questionNumber"></span>
+      <span id="score">Score: 0</span>
+    </div>
+
+    <div class="progress">
+      <div id="progressBar"></div>
+    </div>
+
+    <h2 id="question"></h2>
+    <div id="answers"></div>
+    <p id="feedback"></p>
+    <p id="timer">⏱️ 20 seconds</p>
+  </div>
+
+  <div id="result">
+    <h2>Quiz Completed!</h2>
+    <h1 id="finalScore"></h1>
+    <p id="message"></p>
+    <button onclick="startGame()">PLAY AGAIN</button>
+    <button onclick="goHome()">HOME</button>
+  </div>
+
+</div>
+
+<script>
+const questions = [
+  {
+    q: "What is the capital city of Solomon Islands?",
+    a: ["Auki", "Gizo", "Honiara", "Tulagi"],
+    correct: 2
+  },
+  {
+    q: "What is the currency of Solomon Islands?",
+    a: ["Fiji Dollar", "Solomon Islands Dollar", "Australian Dollar", "Kina"],
+    correct: 1
+  },
+  {
+    q: "When did Solomon Islands gain independence?",
+    a: ["7 July 1978", "1 January 1980", "7 July 1975", "25 December 1978"],
+    correct: 0
+  },
+  {
+    q: "Which ocean region is Solomon Islands part of?",
+    a: ["Caribbean", "Pacific", "Atlantic", "Indian"],
+    correct: 1
+  },
+  {
+    q: "What is the official language of Solomon Islands?",
+    a: ["French", "Spanish", "English", "German"],
+    correct: 2
+  },
+  {
+    q: "What are the main colours of the Solomon Islands flag?",
+    a: ["Red and white", "Blue, green and yellow", "Black and orange", "Purple and gold"],
+    correct: 1
+  },
+  {
+    q: "Which island is home to the capital, Honiara?",
+    a: ["Malaita", "Guadalcanal", "Makira", "Choiseul"],
+    correct: 1
+  },
+  {
+    q: "What is the national currency abbreviation?",
+    a: ["SBD", "FJD", "PGK", "VUV"],
+    correct: 0
+  },
+  {
+    q: "What is the capital of Western Province?",
+    a: ["Gizo", "Auki", "Kirakira", "Taro"],
+    correct: 0
+  },
+  {
+    q: "Solomon Islands is an island country in which part of the world?",
+    a: ["Europe", "South America", "Oceania", "Africa"],
+    correct: 2
+  }
+];
+
+let current = 0;
+let points = 0;
+let timeLeft = 20;
+let timerInterval;
+let locked = false;
+
+function startGame() {
+  current = 0;
+  points = 0;
+
+  document.getElementById("home").style.display = "none";
+  document.getElementById("result").style.display = "none";
+  document.getElementById("game").style.display = "block";
+
+  showQuestion();
+}
+
+function showQuestion() {
+  locked = false;
+  timeLeft = 20;
+
+  const item = questions[current];
+
+  document.getElementById("questionNumber").textContent =
+    `Question ${current + 1}/${questions.length}`;
+
+  document.getElementById("score").textContent = `Score: ${points}`;
+
+  document.getElementById("progressBar").style.width =
+    `${(current / questions.length) * 100}%`;
+
+  document.getElementById("question").textContent = item.q;
+  document.getElementById("feedback").textContent = "";
+
+  const answers = document.getElementById("answers");
+  answers.innerHTML = "";
+
+  item.a.forEach((answer, index) => {
+    const button = document.createElement("button");
+    button.className = "answer";
+    button.textContent = answer;
+    button.onclick = () => checkAnswer(index);
+    answers.appendChild(button);
+  });
+
+  updateTimer();
+
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    updateTimer();
+
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      locked = true;
+      document.getElementById("feedback").textContent =
+        "Time is up!";
+
+      setTimeout(nextQuestion, 1000);
+    }
+  }, 1000);
+}
+
+function updateTimer() {
+  document.getElementById("timer").textContent =
+    `⏱️ ${timeLeft} seconds`;
+}
+
+function checkAnswer(index) {
+  if (locked) return;
+
+  locked = true;
+  clearInterval(timerInterval);
+
+  const correct = questions[current].correct;
+
+  if (index === correct) {
+    points += 10;
+    document.getElementById("feedback").textContent =
+      "✅ Correct! +10 points";
+  } else {
+    document.getElementById("feedback").textContent =
+      "❌ Incorrect. Correct answer: " +
+      questions[current].a[correct];
+  }
+
+  document.getElementById("score").textContent =
+    `Score: ${points}`;
+
+  setTimeout(nextQuestion, 1500);
+}
+
+function nextQuestion() {
+  clearInterval(timerInterval);
+  current++;
+
+  if (current < questions.length) {
+    showQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById("game").style.display = "none";
+  document.getElementById("result").style.display = "block";
+
+  document.getElementById("finalScore").textContent =
+    `${points} / ${questions.length * 10}`;
+
+  let message = "Keep exploring and learning!";
+
+  if (points >= 80) {
+    message = "🏆 Excellent! You are an Island Champion!";
+  } else if (points >= 50) {
+    message = "👏 Great effort, Island Explorer!";
+  }
+
+  document.getElementById("message").textContent = message;
+}
+
+function goHome() {
+  clearInterval(timerInterval);
+  document.getElementById("result").style.display = "none";
+  document.getElementById("home").style.display = "block";
+}
+</script>
+</body>
+</html>

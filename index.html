@@ -567,10 +567,53 @@ function finish(){
  document.getElementById("message").textContent="You completed "+list.length+" questions. Keep learning about our islands!";
 }
 function home(){
- clearInterval(clock);
- document.getElementById("result").classList.add("hidden");
- document.getElementById("home").classList.remove("hidden");
+  clearInterval(clock);
+  document.getElementById("result").classList.add("hidden");
+  document.getElementById("leaderboard").classList.add("hidden");
+  document.getElementById("game").classList.add("hidden");
+  document.getElementById("home").classList.remove("hidden");
 }
+
+function showLeaderboard() {
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("game").classList.add("hidden");
+  document.getElementById("result").classList.add("hidden");
+
+  document.getElementById("leaderboard").classList.remove("hidden");
+
+  let champions = JSON.parse(
+    localStorage.getItem("islandQuizLeaderboard") || "[]"
+  );
+
+  let box = document.getElementById("leaderboardList");
+
+  if (champions.length === 0) {
+    box.innerHTML = "<p>No champions yet. Be the first!</p>";
+    return;
+  }
+
+  box.innerHTML = champions.map((p, i) => {
+    let medal = ["🥇", "🥈", "🥉"][i] || "🏅";
+
+    return `
+      <div style="
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        background:linear-gradient(135deg,#e4fff4,#d8f0ff);
+        padding:15px;
+        border-radius:14px;
+        margin:9px 0;
+        font-weight:bold;
+        color:#075b58;
+      ">
+        <span>${medal} ${i + 1}. ${p.name}</span>
+        <span>⭐ ${p.score}</span>
+      </div>
+    `;
+  }).join("");
+}
+
 </script>
 </body>
 </html>

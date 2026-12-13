@@ -62,6 +62,20 @@ footer{font-size:12px;color:#82979e;margin-top:20px}
 
 <section id="home">
 <h2>Welcome, Island Explorer!</h2>
+
+<div style="background:#eaf7f5;padding:18px;border-radius:15px;margin:15px 0">
+  <h3>👤 Create Your Player Profile</h3>
+  <input
+    type="text"
+    id="playerName"
+    maxlength="20"
+    placeholder="Enter your nickname"
+    style="width:100%;padding:14px;border:2px solid #bde8df;border-radius:10px;font-size:16px"
+  >
+  <p id="welcomeMessage">Your adventure starts here!</p>
+  <p id="bestScore">🏆 Personal Best: 0 points</p>
+</div>
+
 <p>Are you ready to challenge your knowledge of our beautiful islands?</p>
 <h3>Choose Your Category</h3>
 <div id="categories"></div>
@@ -129,7 +143,40 @@ const data=[
 ];
 
 let category="All",level="Easy",list=[],index=0,points=0,time=20,clock,locked=false;
+ 
+let playerName = "";
 
+function getPlayerKey() {
+  return "islandQuizBest_" + playerName.trim().toLowerCase();
+}
+
+function updatePlayerProfile() {
+  const name = document.getElementById("playerName").value.trim();
+
+  if (!name) {
+    document.getElementById("welcomeMessage").textContent =
+      "Enter your nickname to begin!";
+    document.getElementById("bestScore").textContent =
+      "🏆 Personal Best: 0 points";
+    return;
+  }
+
+  const best = Number(localStorage.getItem(
+    "islandQuizBest_" + name.toLowerCase()
+  )) || 0;
+
+  document.getElementById("welcomeMessage").textContent =
+    "Welcome back, " + name + "! 🌴";
+
+  document.getElementById("bestScore").textContent =
+    "🏆 Personal Best: " + best + " points";
+}
+
+document.getElementById("playerName").addEventListener(
+  "input",
+  updatePlayerProfile
+);
+ 
 const cats=["All","Geography","Culture","History","Sports","Nature","General Knowledge"];
 cats.forEach(c=>{
  let b=document.createElement("button");
@@ -143,6 +190,17 @@ function setLevel(l){
  document.getElementById("selection").textContent="Category: "+category+" | Difficulty: "+level;
 }
 function startGame(){
+  playerName = document.getElementById("playerName").value.trim();
+
+ if (!playerName) {
+   alert("Please enter your player nickname first!");
+   return;
+ }
+
+ if (playerName.length < 2) {
+   alert("Your nickname must contain at least 2 characters.");
+   return;
+ }
  list=data.filter(q=>(category==="All"||q.c===category)&&q.l===level);
  if(!list.length){alert("No questions available for this selection yet. Please choose Easy or All Categories.");return;}
  index=0;points=0;
@@ -182,12 +240,26 @@ function answer(i){
 }
 function next(){index++;if(index<list.length)show();else finish();}
 function finish(){
+  let bestKey = getPlayerKey();
+
+ let previousBest = Number(
+   localStorage.getItem(bestKey)
+ ) || 0;
+
+ if (points > previousBest) {
+   localStorage.setItem(bestKey, points);
+ }
+
+ updatePlayerProfile();
  clearInterval(clock);
  document.getElementById("game").classList.add("hidden");
  document.getElementById("result").classList.remove("hidden");
  document.getElementById("bar").style.width="100%";
  let percent=points/(list.length*10)*100;
  document.getElementById("finalScore").textContent=points+" / "+list.length*10;
+  document.getElementById("message").textContent =
+   "Well done, " + playerName + "! Your personal best is " +
+   Math.max(points, previousBest) + " points.";
  document.getElementById("rank").textContent=percent===100?"🏆 Island Legend":percent>=70?"🥇 Island Champion":percent>=40?"🥈 Island Explorer":"🌱 Keep Practising";
  document.getElementById("message").textContent="You completed "+list.length+" questions. Keep learning about our islands!";
 }

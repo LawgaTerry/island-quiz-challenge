@@ -603,9 +603,14 @@ function finish(){
 }
 function home(){
   clearInterval(clock);
+  clearInterval(dailyClock);
+
   document.getElementById("result").classList.add("hidden");
   document.getElementById("leaderboard").classList.add("hidden");
   document.getElementById("game").classList.add("hidden");
+  document.getElementById("dailyGame").classList.add("hidden");
+  document.getElementById("dailyResult").classList.add("hidden");
+
   document.getElementById("home").classList.remove("hidden");
 }
 

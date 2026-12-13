@@ -328,13 +328,57 @@ document.getElementById("playerName").addEventListener(
   updatePlayerProfile
 );
  
-const cats=["All","Geography","Culture","History","Sports","Nature","General Knowledge"];
-cats.forEach(c=>{
- let b=document.createElement("button");
- b.className="category";b.textContent=c==="All"?"🌏 All Categories":c;
- b.onclick=()=>{category=c;document.getElementById("selection").textContent="Category: "+category+" | Difficulty: "+level};
- document.getElementById("categories").appendChild(b);
+
+const categoryInfo = [
+  {name:"All", icon:"🌏", desc:"Explore everything", color:"#d9f4ff"},
+  {name:"Geography", icon:"🗺️", desc:"Discover our islands", color:"#c8f5e5"},
+  {name:"Culture", icon:"🥁", desc:"Traditions and heritage", color:"#ffe4c7"},
+  {name:"History", icon:"📜", desc:"Explore the past", color:"#f3e0ff"},
+  {name:"Sports", icon:"⚽", desc:"Test your sporting knowledge", color:"#fff0b9"},
+  {name:"Nature", icon:"🐠", desc:"Discover island wildlife", color:"#c8f4f4"},
+  {name:"General Knowledge", icon:"🧠", desc:"Challenge your mind", color:"#ffdce7"}
+];
+
+const categoryBox = document.getElementById("categories");
+
+categoryBox.style.display = "grid";
+categoryBox.style.gridTemplateColumns = "repeat(2, minmax(0, 1fr))";
+categoryBox.style.gap = "10px";
+
+categoryInfo.forEach(item => {
+  let b = document.createElement("button");
+
+  b.className = "category";
+  b.style.background = item.color;
+  b.style.minHeight = "115px";
+  b.style.display = "flex";
+  b.style.flexDirection = "column";
+  b.style.alignItems = "center";
+  b.style.justifyContent = "center";
+  b.style.gap = "6px";
+
+  b.innerHTML = `
+    <span style="font-size:30px">${item.icon}</span>
+    <strong>${item.name}</strong>
+    <small>${item.desc}</small>
+  `;
+
+  b.onclick = () => {
+    category = item.name;
+
+    document.querySelectorAll(".category").forEach(card => {
+      card.style.outline = "none";
+    });
+
+    b.style.outline = "4px solid #008b83";
+
+    document.getElementById("selection").textContent =
+      "Category: " + category + " | Difficulty: " + level;
+  };
+
+  categoryBox.appendChild(b);
 });
+
 
 function setLevel(l){
  level=l;

@@ -830,12 +830,14 @@ function nextDailyQuestion() {
   }
 }
 
+
 function finishDailyChallenge() {
   clearInterval(dailyClock);
 
   const bonus = 20;
   const finalPoints = dailyPoints + bonus;
 
+  // Save today's completion
   const record = {
     date: getSolomonDate(),
     score: dailyPoints,
@@ -848,6 +850,47 @@ function finishDailyChallenge() {
     JSON.stringify(record)
   );
 
+  // Update the player's personal best
+  const bestKey = getPlayerKey();
+  const currentBest = Number(
+    localStorage.getItem(bestKey) || 0
+  );
+
+  if (finalPoints > currentBest) {
+    localStorage.setItem(bestKey, finalPoints);
+  }
+
+  // Update the Island Champions leaderboard
+  let champions = JSON.parse(
+    localStorage.getItem("islandQuizLeaderboard") || "[]"
+  );
+
+  let existing = champions.find(
+    p => p.name.toLowerCase() === playerName.trim().toLowerCase()
+  );
+
+  if (existing) {
+    if (finalPoints > existing.score) {
+      existing.score = finalPoints;
+    }
+  } else {
+    champions.push({
+      name: playerName.trim(),
+      score: finalPoints
+    });
+  }
+
+  champions.sort((a, b) => b.score - a.score);
+
+  localStorage.setItem(
+    "islandQuizLeaderboard",
+    JSON.stringify(champions.slice(0, 20))
+  );
+
+  // Refresh player profile
+  updatePlayerProfile();
+
+  // Display results
   document.getElementById("dailyGame").classList.add("hidden");
   document.getElementById("dailyResult").classList.remove("hidden");
 
@@ -859,8 +902,9 @@ function finishDailyChallenge() {
   document.getElementById("dailyMessage").textContent =
     "You earned " + dailyPoints +
     " quiz points and a 20-point completion bonus. " +
-    "Come back tomorrow for another challenge! 🌴";
+    "Your result has been added to Island Champions! 🌴";
 }
+
 
 </script>
 </body>

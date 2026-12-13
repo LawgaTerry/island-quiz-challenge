@@ -4,318 +4,197 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Island Quiz Challenge</title>
-
+<title>Island Quiz Challenge 🇸🇧</title>
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg, #063f58, #087f75);
-  color: white;
-  min-height: 100vh;
-  padding: 20px;
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;color:#123b49;
+ background:linear-gradient(160deg,#02a9a0,#0075a8,#063c70);
+ min-height:100vh;padding:18px;
 }
-
-.container {
-  max-width: 650px;
-  margin: 25px auto;
-  background: #ffffff;
-  color: #163344;
-  padding: 25px;
-  border-radius: 22px;
-  text-align: center;
-  box-shadow: 0 10px 35px #002b3b66;
+.container{
+ max-width:680px;margin:20px auto;background:#fff;
+ border-radius:25px;padding:25px;text-align:center;
+ box-shadow:0 12px 35px #00384b77;
 }
-
-h1 { color: #087f75; margin-bottom: 5px; }
-.subtitle { color: #607783; }
-
-.flag {
-  font-size: 48px;
-  margin: 10px;
+header{font-size:55px}
+h1{color:#008b83;font-size:29px;margin:8px 0}
+.subtitle{color:#65808b}
+h2{color:#087c78}
+button{
+ border:0;border-radius:13px;padding:14px;
+ width:100%;margin:7px 0;font-size:16px;
+ font-weight:bold;cursor:pointer;
+ background:#008b83;color:white;
 }
-
-button {
-  width: 100%;
-  padding: 15px;
-  margin: 8px 0;
-  border: none;
-  border-radius: 12px;
-  background: #087f75;
-  color: white;
-  font-size: 17px;
-  font-weight: bold;
-  cursor: pointer;
+button:hover{opacity:.85}
+.category{
+ background:#e7f6f3;color:#075b58;
+ border:2px solid #bde8df;
 }
-
-button:hover { background: #05665f; }
-
-.answer {
-  background: #eaf4f5;
-  color: #163344;
-  border: 2px solid #d5e7e9;
+.difficulty{
+ background:#fff2d7;color:#76500a;
+ border:2px solid #f5d99c;
 }
-
-.answer:hover { background: #ccebe6; }
-
-#feedback {
-  font-weight: bold;
-  margin: 15px;
-  min-height: 24px;
+.hidden{display:none}
+.info{
+ display:flex;justify-content:space-between;
+ font-weight:bold;margin:15px 0;
 }
-
-#game, #result { display: none; }
-
-.info {
-  display: flex;
-  justify-content: space-between;
-  font-weight: bold;
-  margin: 15px 0;
+.progress{height:10px;background:#e0eeee;border-radius:10px}
+#bar{height:10px;width:0;background:#f2b52b;border-radius:10px}
+.answer{background:#eaf4f6;color:#164b59;border:2px solid #d4e8ec}
+#feedback{min-height:25px;font-weight:bold}
+.badge{
+ display:inline-block;background:#fff0bd;color:#8a5c00;
+ border-radius:20px;padding:10px 16px;margin:10px;
+ font-weight:bold
 }
-
-.progress {
-  background: #dce9eb;
-  height: 10px;
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-#progressBar {
-  background: #f3b629;
-  height: 100%;
-  width: 0%;
-}
-
-.small {
-  color: #607783;
-  font-size: 14px;
-}
+footer{font-size:12px;color:#82979e;margin-top:20px}
 </style>
 </head>
-
 <body>
 <div class="container">
 
-  <div class="flag">🇸🇧</div>
+<header>🏝️ 🌊 🇸🇧</header>
+<h1>ISLAND QUIZ CHALLENGE</h1>
+<p class="subtitle">Discover Solomon Islands • Test Your Knowledge</p>
 
-  <h1>ISLAND QUIZ CHALLENGE</h1>
-  <p class="subtitle">Solomon Islands Edition</p>
+<section id="home">
+<h2>Welcome, Island Explorer!</h2>
+<p>Are you ready to challenge your knowledge of our beautiful islands?</p>
+<h3>Choose Your Category</h3>
+<div id="categories"></div>
+<h3>Choose Difficulty</h3>
+<div id="levels">
+<button class="difficulty" onclick="setLevel('Easy')">🌱 Easy</button>
+<button class="difficulty" onclick="setLevel('Medium')">⭐ Medium</button>
+<button class="difficulty" onclick="setLevel('Hard')">🔥 Hard</button>
+</div>
+<button onclick="startGame()">START CHALLENGE 🚀</button>
+<p class="subtitle" id="selection">Category: All | Difficulty: Easy</p>
+</section>
 
-  <div id="home">
-    <h2>Welcome, Island Explorer!</h2>
-    <p>Test your knowledge of Solomon Islands.</p>
-    <p>Explore. Answer. Compete. Become a Champion!</p>
-    <button onclick="startGame()">START QUIZ</button>
-    <p class="small">Local knowledge • Culture • History • Geography</p>
-  </div>
+<section id="game" class="hidden">
+<div class="info">
+<span id="number"></span>
+<span id="score"></span>
+</div>
+<div class="progress"><div id="bar"></div></div>
+<h2 id="question"></h2>
+<div id="answers"></div>
+<p id="feedback"></p>
+<p id="timer">⏱️ 20 seconds</p>
+</section>
 
-  <div id="game">
-    <div class="info">
-      <span id="questionNumber"></span>
-      <span id="score">Score: 0</span>
-    </div>
+<section id="result" class="hidden">
+<h2>🏆 CHALLENGE COMPLETE!</h2>
+<div style="font-size:55px">🌟</div>
+<h1 id="finalScore"></h1>
+<div class="badge" id="rank"></div>
+<p id="message"></p>
+<button onclick="home()">PLAY AGAIN</button>
+</section>
 
-    <div class="progress">
-      <div id="progressBar"></div>
-    </div>
-
-    <h2 id="question"></h2>
-    <div id="answers"></div>
-    <p id="feedback"></p>
-    <p id="timer">⏱️ 20 seconds</p>
-  </div>
-
-  <div id="result">
-    <h2>Quiz Completed!</h2>
-    <h1 id="finalScore"></h1>
-    <p id="message"></p>
-    <button onclick="startGame()">PLAY AGAIN</button>
-    <button onclick="goHome()">HOME</button>
-  </div>
-
+<footer>Island Quiz Challenge • Solomon Islands Edition</footer>
 </div>
 
 <script>
-const questions = [
-  {
-    q: "What is the capital city of Solomon Islands?",
-    a: ["Auki", "Gizo", "Honiara", "Tulagi"],
-    correct: 2
-  },
-  {
-    q: "What is the currency of Solomon Islands?",
-    a: ["Fiji Dollar", "Solomon Islands Dollar", "Australian Dollar", "Kina"],
-    correct: 1
-  },
-  {
-    q: "When did Solomon Islands gain independence?",
-    a: ["7 July 1978", "1 January 1980", "7 July 1975", "25 December 1978"],
-    correct: 0
-  },
-  {
-    q: "Which ocean region is Solomon Islands part of?",
-    a: ["Caribbean", "Pacific", "Atlantic", "Indian"],
-    correct: 1
-  },
-  {
-    q: "What is the official language of Solomon Islands?",
-    a: ["French", "Spanish", "English", "German"],
-    correct: 2
-  },
-  {
-    q: "What are the main colours of the Solomon Islands flag?",
-    a: ["Red and white", "Blue, green and yellow", "Black and orange", "Purple and gold"],
-    correct: 1
-  },
-  {
-    q: "Which island is home to the capital, Honiara?",
-    a: ["Malaita", "Guadalcanal", "Makira", "Choiseul"],
-    correct: 1
-  },
-  {
-    q: "What is the national currency abbreviation?",
-    a: ["SBD", "FJD", "PGK", "VUV"],
-    correct: 0
-  },
-  {
-    q: "What is the capital of Western Province?",
-    a: ["Gizo", "Auki", "Kirakira", "Taro"],
-    correct: 0
-  },
-  {
-    q: "Solomon Islands is an island country in which part of the world?",
-    a: ["Europe", "South America", "Oceania", "Africa"],
-    correct: 2
-  }
+const data=[
+{c:"Geography",l:"Easy",q:"What is the capital city of Solomon Islands?",a:["Auki","Gizo","Honiara","Taro"],x:2},
+{c:"Geography",l:"Easy",q:"Which island is Honiara located on?",a:["Malaita","Guadalcanal","Makira","Choiseul"],x:1},
+{c:"History",l:"Easy",q:"When did Solomon Islands gain independence?",a:["1975","1978","1980","1985"],x:1},
+{c:"General Knowledge",l:"Easy",q:"What is the national currency?",a:["Kina","Fiji Dollar","Solomon Islands Dollar","Vatu"],x:2},
+{c:"Geography",l:"Easy",q:"Which ocean region is Solomon Islands part of?",a:["Atlantic","Pacific","Arctic","Indian"],x:1},
+{c:"Culture",l:"Easy",q:"What is the widely used lingua franca in Solomon Islands?",a:["Pijin","French","Spanish","German"],x:0},
+{c:"Nature",l:"Easy",q:"Which animal is commonly found in Solomon Islands waters?",a:["Camel","Dugong","Polar bear","Penguin"],x:1},
+{c:"Sports",l:"Easy",q:"Which sport is popular in Solomon Islands?",a:["Ice hockey","Football","Cricket only","Skiing"],x:1},
+{c:"Geography",l:"Easy",q:"What is the capital of Western Province?",a:["Gizo","Auki","Kirakira","Lata"],x:0},
+{c:"History",l:"Easy",q:"What is celebrated on 7 July in Solomon Islands?",a:["Christmas","Independence Day","Labour Day","Constitution Day"],x:1},
+{c:"Geography",l:"Medium",q:"What is the capital of Malaita Province?",a:["Gizo","Auki","Buala","Taro"],x:1},
+{c:"Geography",l:"Medium",q:"What is the capital of Isabel Province?",a:["Buala","Lata","Kirakira","Tulagi"],x:0},
+{c:"Geography",l:"Medium",q:"What is the capital of Makira-Ulawa Province?",a:["Auki","Gizo","Kirakira","Taro"],x:2},
+{c:"Geography",l:"Medium",q:"What is the capital of Temotu Province?",a:["Lata","Buala","Tigoa","Honiara"],x:0},
+{c:"History",l:"Medium",q:"What is the name of the major World War II campaign fought on Guadalcanal?",a:["Guadalcanal Campaign","Battle of Britain","D-Day","Kokoda Track"],x:0},
+{c:"Culture",l:"Medium",q:"Solomon Islands Pijin is primarily used as what?",a:["A local lingua franca","A currency","A traditional dance","A province"],x:0},
+{c:"Nature",l:"Medium",q:"What type of ecosystem is important around many Solomon Islands coasts?",a:["Tundra","Coral reefs","Desert","Glaciers"],x:1},
+{c:"Sports",l:"Medium",q:"What is the nickname of the Solomon Islands national futsal team?",a:["Kurukuru","Bula Boys","All Whites","Socceroos"],x:0},
+{c:"General Knowledge",l:"Medium",q:"What does SBD stand for in currency codes?",a:["Solomon Islands Dollar","South Bank Deposit","Solomon Business Department","South Pacific Bank"],x:0},
+{c:"Geography",l:"Medium",q:"Which province is the capital city of Honiara associated with geographically?",a:["Guadalcanal Province","Malaita Province","Western Province","Choiseul Province"],x:0},
+{c:"Nature",l:"Hard",q:"What is the name of the large saltwater lagoon system in Western Province?",a:["Marovo Lagoon","Blue Lagoon","Auki Lagoon","Lata Lagoon"],x:0},
+{c:"Geography",l:"Hard",q:"Which province includes the island of Santa Isabel?",a:["Isabel","Makira-Ulawa","Temotu","Malaita"],x:0},
+{c:"History",l:"Hard",q:"Which country administered Solomon Islands as a British protectorate before independence?",a:["France","Britain","Germany","Spain"],x:1},
+{c:"Geography",l:"Hard",q:"What is the capital of Rennell and Bellona Province?",a:["Tigoa","Buala","Gizo","Auki"],x:0},
+{c:"Nature",l:"Hard",q:"What is a mangrove forest particularly important for?",a:["Coastal protection and marine habitats","Snow production","Desert farming","Mountain climbing"],x:0}
 ];
 
-let current = 0;
-let points = 0;
-let timeLeft = 20;
-let timerInterval;
-let locked = false;
+let category="All",level="Easy",list=[],index=0,points=0,time=20,clock,locked=false;
 
-function startGame() {
-  current = 0;
-  points = 0;
+const cats=["All","Geography","Culture","History","Sports","Nature","General Knowledge"];
+cats.forEach(c=>{
+ let b=document.createElement("button");
+ b.className="category";b.textContent=c==="All"?"🌏 All Categories":c;
+ b.onclick=()=>{category=c;document.getElementById("selection").textContent="Category: "+category+" | Difficulty: "+level};
+ document.getElementById("categories").appendChild(b);
+});
 
-  document.getElementById("home").style.display = "none";
-  document.getElementById("result").style.display = "none";
-  document.getElementById("game").style.display = "block";
-
-  showQuestion();
+function setLevel(l){
+ level=l;
+ document.getElementById("selection").textContent="Category: "+category+" | Difficulty: "+level;
 }
-
-function showQuestion() {
-  locked = false;
-  timeLeft = 20;
-
-  const item = questions[current];
-
-  document.getElementById("questionNumber").textContent =
-    `Question ${current + 1}/${questions.length}`;
-
-  document.getElementById("score").textContent = `Score: ${points}`;
-
-  document.getElementById("progressBar").style.width =
-    `${(current / questions.length) * 100}%`;
-
-  document.getElementById("question").textContent = item.q;
-  document.getElementById("feedback").textContent = "";
-
-  const answers = document.getElementById("answers");
-  answers.innerHTML = "";
-
-  item.a.forEach((answer, index) => {
-    const button = document.createElement("button");
-    button.className = "answer";
-    button.textContent = answer;
-    button.onclick = () => checkAnswer(index);
-    answers.appendChild(button);
-  });
-
-  updateTimer();
-
-  clearInterval(timerInterval);
-  timerInterval = setInterval(() => {
-    timeLeft--;
-    updateTimer();
-
-    if (timeLeft <= 0) {
-      clearInterval(timerInterval);
-      locked = true;
-      document.getElementById("feedback").textContent =
-        "Time is up!";
-
-      setTimeout(nextQuestion, 1000);
-    }
-  }, 1000);
+function startGame(){
+ list=data.filter(q=>(category==="All"||q.c===category)&&q.l===level);
+ if(!list.length){alert("No questions available for this selection yet. Please choose Easy or All Categories.");return;}
+ index=0;points=0;
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById("game").classList.remove("hidden");
+ show();
 }
-
-function updateTimer() {
-  document.getElementById("timer").textContent =
-    `⏱️ ${timeLeft} seconds`;
+function show(){
+ locked=false;time=20;
+ let q=list[index];
+ document.getElementById("number").textContent="Question "+(index+1)+"/"+list.length;
+ document.getElementById("score").textContent="⭐ "+points+" points";
+ document.getElementById("bar").style.width=(index/list.length*100)+"%";
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("feedback").textContent="";
+ let box=document.getElementById("answers");box.innerHTML="";
+ q.a.forEach((a,i)=>{
+ let b=document.createElement("button");
+ b.className="answer";b.textContent=a;b.onclick=()=>answer(i);
+ box.appendChild(b);
+ });
+ update();clearInterval(clock);
+ clock=setInterval(()=>{
+ time--;update();
+ if(time<=0){clearInterval(clock);locked=true;document.getElementById("feedback").textContent="⏰ Time is up!";setTimeout(next,1200);}
+ },1000);
 }
-
-function checkAnswer(index) {
-  if (locked) return;
-
-  locked = true;
-  clearInterval(timerInterval);
-
-  const correct = questions[current].correct;
-
-  if (index === correct) {
-    points += 10;
-    document.getElementById("feedback").textContent =
-      "✅ Correct! +10 points";
-  } else {
-    document.getElementById("feedback").textContent =
-      "❌ Incorrect. Correct answer: " +
-      questions[current].a[correct];
-  }
-
-  document.getElementById("score").textContent =
-    `Score: ${points}`;
-
-  setTimeout(nextQuestion, 1500);
+function update(){document.getElementById("timer").textContent="⏱️ "+time+" seconds";}
+function answer(i){
+ if(locked)return;
+ locked=true;clearInterval(clock);
+ if(i===list[index].x){points+=10;document.getElementById("feedback").textContent="✅ Correct! +10 points";}
+ else{document.getElementById("feedback").textContent="❌ Correct answer: "+list[index].a[list[index].x];}
+ document.getElementById("score").textContent="⭐ "+points+" points";
+ setTimeout(next,1300);
 }
-
-function nextQuestion() {
-  clearInterval(timerInterval);
-  current++;
-
-  if (current < questions.length) {
-    showQuestion();
-  } else {
-    showResult();
-  }
+function next(){index++;if(index<list.length)show();else finish();}
+function finish(){
+ clearInterval(clock);
+ document.getElementById("game").classList.add("hidden");
+ document.getElementById("result").classList.remove("hidden");
+ document.getElementById("bar").style.width="100%";
+ let percent=points/(list.length*10)*100;
+ document.getElementById("finalScore").textContent=points+" / "+list.length*10;
+ document.getElementById("rank").textContent=percent===100?"🏆 Island Legend":percent>=70?"🥇 Island Champion":percent>=40?"🥈 Island Explorer":"🌱 Keep Practising";
+ document.getElementById("message").textContent="You completed "+list.length+" questions. Keep learning about our islands!";
 }
-
-function showResult() {
-  document.getElementById("game").style.display = "none";
-  document.getElementById("result").style.display = "block";
-
-  document.getElementById("finalScore").textContent =
-    `${points} / ${questions.length * 10}`;
-
-  let message = "Keep exploring and learning!";
-
-  if (points >= 80) {
-    message = "🏆 Excellent! You are an Island Champion!";
-  } else if (points >= 50) {
-    message = "👏 Great effort, Island Explorer!";
-  }
-
-  document.getElementById("message").textContent = message;
-}
-
-function goHome() {
-  clearInterval(timerInterval);
-  document.getElementById("result").style.display = "none";
-  document.getElementById("home").style.display = "block";
+function home(){
+ clearInterval(clock);
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById("home").classList.remove("hidden");
 }
 </script>
 </body>

@@ -6,7 +6,202 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Island Quiz Challenge 🇸🇧</title>
 <style>
-*{box-sizing:border-box}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+  font-family: 'Trebuchet MS', Arial, sans-serif;
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 15% 15%, #38e4cf 0%, transparent 25%),
+    radial-gradient(circle at 85% 80%, #0878bc 0%, transparent 30%),
+    linear-gradient(145deg, #003b65, #007f91, #00a99d);
+  background-attachment: fixed;
+}
+
+.container {
+  max-width: 720px;
+  margin: 25px auto;
+  padding: 28px;
+  border-radius: 30px;
+  background: linear-gradient(160deg, #ffffff, #e9fbf7);
+  color: #123b49;
+  box-shadow: 0 20px 55px #002c4677;
+  border: 4px solid #ffffffaa;
+}
+
+header {
+  font-size: 65px;
+  filter: drop-shadow(0 8px 5px #008c9970);
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+h1 {
+  color: #008b83;
+  font-size: clamp(28px, 6vw, 42px);
+  font-weight: 900;
+  text-shadow: 1px 2px 0 #b7eee2;
+  margin: 8px 0;
+}
+
+h2 {
+  color: #087c78;
+  font-size: 27px;
+}
+
+h3 {
+  color: #087c78;
+}
+
+.subtitle {
+  color: #64828b;
+  font-weight: bold;
+}
+
+button {
+  border: none;
+  border-radius: 16px;
+  padding: 16px;
+  width: 100%;
+  margin: 8px 0;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+
+button:hover {
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 8px 18px #003e4140;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+#home > button:last-of-type {
+  background: linear-gradient(135deg, #ffbd35, #ff7d27);
+  color: #ffffff;
+  font-size: 19px;
+  padding: 19px;
+  box-shadow: 0 7px 0 #cf641d;
+}
+
+.category {
+  background: linear-gradient(135deg, #dffbf4, #b6eee5);
+  color: #075b58;
+  border: 2px solid #a6e3d7;
+  box-shadow: 0 4px 0 #8bcfc1;
+}
+
+.difficulty {
+  background: linear-gradient(135deg, #fff1c5, #ffda83);
+  color: #76500a;
+  border: 2px solid #f5d99c;
+  box-shadow: 0 4px 0 #e6bb62;
+}
+
+.answer {
+  background: linear-gradient(135deg, #e7f9fa, #cdeef0);
+  color: #164b59;
+  border: 2px solid #b6e1e5;
+  text-align: left;
+  padding: 18px;
+}
+
+.answer:hover {
+  background: linear-gradient(135deg, #b9f3e9, #8eddd4);
+}
+
+input {
+  outline: none;
+  transition: .2s;
+}
+
+input:focus {
+  border-color: #008b83 !important;
+  box-shadow: 0 0 0 4px #00a99d25;
+}
+
+#game, #result {
+  background: #f5fffc;
+  border-radius: 22px;
+  padding: 20px;
+  margin-top: 18px;
+}
+
+.info {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 900;
+  color: #087c78;
+  margin: 15px 0;
+}
+
+.progress {
+  height: 13px;
+  background: #d6ece9;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#bar {
+  height: 13px;
+  background: linear-gradient(90deg, #ffbd35, #ff7d27);
+  border-radius: 20px;
+  transition: width .4s;
+}
+
+#feedback {
+  min-height: 28px;
+  font-weight: 900;
+  font-size: 17px;
+}
+
+#timer {
+  color: #d47717;
+  font-weight: 900;
+  font-size: 19px;
+}
+
+.badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #ffe58b, #ffb928);
+  color: #785000;
+  border-radius: 30px;
+  padding: 13px 22px;
+  margin: 12px;
+  font-weight: 900;
+  box-shadow: 0 5px 0 #e2a01f;
+}
+
+footer {
+  font-size: 13px;
+  color: #77949a;
+  margin-top: 25px;
+}
+
+.hidden {
+  display: none;
+}
+
+@media(max-width:500px) {
+  body { padding: 10px; }
+  .container { padding: 18px; margin: 8px auto; }
+  header { font-size: 48px; }
+  #game, #result { padding: 13px; }
+}
+
 body{
  margin:0;font-family:Arial,sans-serif;color:#123b49;
  background:linear-gradient(160deg,#02a9a0,#0075a8,#063c70);

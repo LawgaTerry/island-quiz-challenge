@@ -707,7 +707,11 @@ function getDailyQuestions() {
 
 function startDailyChallenge() {
   const completed = localStorage.getItem(getDailyKey());
-
+  if (!playerName || playerName.trim().length < 2) {
+    alert("Please enter your player nickname first!");
+    document.getElementById("playerName").focus();
+    return;
+  }
   if (completed) {
     alert("You have already completed today's challenge! Come back tomorrow. 🌴");
     return;
